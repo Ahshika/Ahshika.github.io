@@ -555,6 +555,53 @@
       ],
       "source": "manual",
       "version": "v1.0.0"
+    },
+    {
+      "id": "basic-computer-studio",
+      "name": "Basic Computer Studio",
+      "layer": "desktop",
+      "tagline": "Windows IDE to design your own computer architecture, program it in assembly, then simulate, debug and view its hardware.",
+      "points": [
+        "A Computer Definition Language describes word size, memory, registers, I/O, instruction formats, the fetch cycle and every instruction; the two-pass assembler and simulator are built from that definition, so nothing about one computer is hard-coded.",
+        "Debugger with breakpoints, step over, step back, memory view and a tests panel; the Hardware tab draws the schematic of the Mano Basic Computer or your own VHDL / Verilog design and simulates it with waveforms (GHDL, Yosys, Icarus Verilog bundled)."
+      ],
+      "props": [
+        [
+          "Platform",
+          "Windows"
+        ],
+        [
+          "HDL",
+          "VHDL · Verilog"
+        ],
+        [
+          "Status",
+          "v1.2.0"
+        ]
+      ],
+      "stack": [
+        "C#",
+        ".NET 10",
+        "WPF",
+        "AvalonEdit",
+        "GHDL",
+        "Yosys",
+        "Icarus Verilog"
+      ],
+      "dim": "C# · .NET 10 · WPF",
+      "repo": "https://github.com/Ahshika/Basic-Computer-Studio",
+      "downloads": [
+        {
+          "label": "Windows installer (v1.2.0)",
+          "url": "https://github.com/Ahshika/Basic-Computer-Studio/releases/download/v1.2.0/BasicComputerStudio-Setup.exe"
+        }
+      ],
+      "family": "SOFTWARE",
+      "platforms": [
+        "WINDOWS"
+      ],
+      "source": "manual",
+      "version": "v1.2.0"
     }
   ]
 }
