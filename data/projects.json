@@ -510,6 +510,51 @@
         "WEB"
       ],
       "source": "manual"
+    },
+    {
+      "id": "sic-xe-assembler",
+      "name": "SIC / SIC-XE Assembler",
+      "layer": "desktop",
+      "tagline": "Two-pass SIC and SIC/XE assembler with a built-in machine simulator that traces every instruction, built for the System Programming course.",
+      "points": [
+        "Pass 1 and Pass 2 with SYMTAB, OPTAB and LITTAB, expressions, literals, EQU/ORG/LTORG/BASE, PC- and base-relative addressing and format 4 with M records, producing the H/T/M/E object program.",
+        "The simulator loads the object program and runs all 59 SIC/XE instructions step by step, showing registers, memory reads and writes, condition code and device I/O. Tkinter GUI, command-line tool and a per-user installer."
+      ],
+      "props": [
+        [
+          "Platform",
+          "Windows"
+        ],
+        [
+          "Instructions",
+          "59 SIC/XE"
+        ],
+        [
+          "Status",
+          "v1.0.0"
+        ]
+      ],
+      "stack": [
+        "Python",
+        "Tkinter",
+        "pytest",
+        "PyInstaller",
+        "Inno Setup"
+      ],
+      "dim": "Python ≈ 160 KB",
+      "repo": "https://github.com/Ahshika/sic-xe-assembler",
+      "downloads": [
+        {
+          "label": "Windows installer (v1.0.0)",
+          "url": "https://github.com/Ahshika/sic-xe-assembler/releases/download/v1.0.0/SIC-Assembler-Setup-1.0.0.exe"
+        }
+      ],
+      "family": "SOFTWARE",
+      "platforms": [
+        "WINDOWS"
+      ],
+      "source": "manual",
+      "version": "v1.0.0"
     }
   ]
 }
