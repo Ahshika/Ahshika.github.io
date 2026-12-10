@@ -472,6 +472,44 @@
         }
       ],
       "source": "ada"
+    },
+    {
+      "id": "hci-web-projects",
+      "name": "HCI Web Projects",
+      "layer": "web",
+      "tagline": "Nine usability-first web apps for university students, built for the Human-Computer Interaction course.",
+      "points": [
+        "Budget Buddy, Habit Tracker, Life Organizer, QueueLess, Digital Student ID, Find My Lost Item, Emergency Campus Guide, Smart University Assistant and GymMatch.",
+        "Pure HTML, CSS and vanilla JavaScript with localStorage: no frameworks, no server, works offline. Clear feedback, form validation and phone-friendly layouts."
+      ],
+      "props": [
+        [
+          "Platform",
+          "Web"
+        ],
+        [
+          "Apps",
+          "9"
+        ],
+        [
+          "Status",
+          "Live"
+        ]
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "localStorage"
+      ],
+      "dim": "HTML · CSS · JS",
+      "repo": "https://github.com/Ahshika/HCI-Web-Projects",
+      "live": "https://ahshika.github.io/HCI-Web-Projects/",
+      "family": "SOFTWARE",
+      "platforms": [
+        "WEB"
+      ],
+      "source": "manual"
     }
   ]
 }
