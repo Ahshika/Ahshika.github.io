@@ -1,15 +1,20 @@
 {
-  "updated": "2026-11-21",
+  "updated": "2026-12-10",
   "totals": {
-    "unit": 643,
+    "unit": 656,
     "load": 12,
-    "total": 655
+    "total": 668
   },
   "repos": {
     "AI-Live-Translator": {
       "unit": 85,
       "load": 0,
       "total": 85
+    },
+    "Basic-Computer-Studio": {
+      "unit": 0,
+      "load": 0,
+      "total": 0
     },
     "Basket": {
       "unit": 70,
@@ -45,6 +50,11 @@
       "unit": 0,
       "load": 0,
       "total": 0
+    },
+    "HCI-Web-Projects": {
+      "unit": 13,
+      "load": 0,
+      "total": 13
     },
     "NightGold-Password-Manager": {
       "unit": 0,
