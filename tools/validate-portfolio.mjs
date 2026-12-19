@@ -5,7 +5,7 @@
  * No dependencies; mirrors validateGeneralFile() of the automation's @ada/portfolio package.
  *   node tools/validate-portfolio.mjs [path/to/projects.json]
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
 const PLATFORMS = new Set(['WINDOWS', 'MACOS', 'LINUX', 'ANDROID', 'IOS', 'WEB', 'CONSOLE']);
 const LAYERS = new Set(['ai', 'web', 'desktop', 'mobile']);
@@ -64,9 +64,14 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   }
   const errors = validate(data);
   // The page must load projects from the data file, never re-add repositories on its own.
-  const html = readFileSync('index.html', 'utf8');
-  if (/const\s+PROJECTS\s*=\s*\[/.test(html)) errors.push('index.html: projects must come from data/projects.json, not a hard-coded list');
-  if (/api\.github\.com\/users\/[^/]+\/repos/.test(html)) errors.push('index.html: automatic repository import is not allowed (it bypasses classification)');
+  // The page's code lives in index.html and assets/js/*.js: check all of it.
+  const jsDir = 'assets/js';
+  const sources = ['index.html', ...(existsSync(jsDir) ? readdirSync(jsDir).filter((f) => f.endsWith('.js')).map((f) => `${jsDir}/${f}`) : [])];
+  for (const file of sources) {
+    const code = readFileSync(file, 'utf8');
+    if (/const\s+PROJECTS\s*=\s*\[/.test(code)) errors.push(`${file}: projects must come from data/projects.json, not a hard-coded list`);
+    if (/api\.github\.com\/users\/[^/]+\/repos/.test(code)) errors.push(`${file}: automatic repository import is not allowed (it bypasses classification)`);
+  }
   if (errors.length) {
     console.error(`Portfolio validation failed (${errors.length}):\n- ${errors.join('\n- ')}`);
     process.exit(1);
