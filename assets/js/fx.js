@@ -1,43 +1,89 @@
-/* Page-wide effects: the boot/compile sequence, the parallax star sky, heading "decode"
+/* Page-wide effects: the intro (birth of the sun), the parallax star sky, heading "decode"
    animations, scroll reveals and the panel spotlight.
    Every effect is skipped or reduced to a still state under prefers-reduced-motion. */
-import { reduced, finePointer, rng } from './util.js';
+import { reduced, finePointer, rng, LAYERS } from './util.js';
 import { GLYPHS } from './space3d.js';
 
 const BOOT_KEY = 'cosmos-booted';
+const COLLAPSE_SECONDS = 2.6;   // glyphs falling into the core; the universe's own bang follows
+const SWARM = 420;              // number of code glyphs in the collapsing cloud
+const SPIN = 2.4;               // radians each glyph turns on its way in (gives the spiral)
+const SWARM_COLORS = [...LAYERS.map((l) => l.color), '#eef1ff', '#ffd7a1'];
 
-/** Types a short "compile the universe" log, then calls onBang(). Runs once per browser session. */
-export function boot(el, { lines, onBang }) {
+/** One cloud of code glyphs, scattered around the screen centre (seeded: same cloud every visit). */
+function makeSwarm() {
+  const R = rng(11);
+  return Array.from({ length: SWARM }, () => ({
+    a: R() * Math.PI * 2,
+    r: 0.35 + R() * 0.75,          // start radius, as a fraction of the half-diagonal
+    delay: R() * 0.35,              // fraction of the collapse before this glyph starts moving
+    size: 9 + R() * 9,
+    ch: GLYPHS[(R() * GLYPHS.length) | 0],
+    color: SWARM_COLORS[(R() * SWARM_COLORS.length) | 0],
+  }));
+}
+
+/**
+ * Intro, once per browser session: code glyphs in the four galaxy colours spiral into one point of
+ * light, then onBang() lets the universe explode out of it (universe.bang()), so the intro's last
+ * frame is the page's first. Skip with a click, a key or the button.
+ */
+export function boot(el, { onBang }) {
   let seen = false;
   try { seen = sessionStorage.getItem(BOOT_KEY) === '1'; } catch { /* storage blocked: just play it */ }
   if (reduced || seen) { el.remove(); onBang(true); return; }
-  const log = el.querySelector('.boot-log');
-  let done = false, timer = 0;
-  const finish = () => {
+
+  const canvas = el.querySelector('.boot-canvas');
+  const ctx = canvas.getContext('2d');
+  const swarm = makeSwarm();
+  let w = 0, h = 0, raf = 0, guard = 0, done = false;
+  const t0 = performance.now();
+
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const draw = (t) => {
+    const p = Math.min(1, (t - t0) / 1000 / COLLAPSE_SECONDS);
+    const cx = w / 2, cy = h / 2, reach = Math.hypot(cx, cy);
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const s of swarm) {
+      const q = Math.max(0, (p - s.delay) / (1 - s.delay));
+      const e = q * q * q;                                    // slow start, falls in fast at the end
+      const r = s.r * reach * (1 - e), a = s.a + e * SPIN;
+      ctx.globalAlpha = Math.min(1, p * 5) * (0.5 + 0.5 * e) * (1 - e * 0.5);
+      ctx.fillStyle = s.color;
+      ctx.font = `600 ${(s.size * (1 - e * 0.6)).toFixed(1)}px "JetBrains Mono", monospace`;
+      ctx.fillText(s.ch, cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    el.style.setProperty('--core', (1 + p * p * 3).toFixed(3)); // the core swells as matter falls in
+    if (p >= 1) finish(); else raf = requestAnimationFrame(draw);
+  };
+  function finish() {
     if (done) return;
-    done = true; clearTimeout(timer);
+    done = true; cancelAnimationFrame(raf); clearTimeout(guard);
     try { sessionStorage.setItem(BOOT_KEY, '1'); } catch { /* ignore */ }
     el.classList.add('bang');
     onBang(false);
     setTimeout(() => el.remove(), 900);
     removeEventListener('keydown', finish);
-  };
+    removeEventListener('resize', resize);
+  }
+
   el.querySelector('[data-skip]').addEventListener('click', finish);
   el.addEventListener('pointerdown', finish);
   addEventListener('keydown', finish);
-
-  const all = lines();
-  let li = 0, ci = 0;
-  const tick = () => {
-    if (done) return;
-    if (li >= all.length) { timer = setTimeout(finish, 260); return; }
-    const line = all[li];
-    if (ci === 0) log.appendChild(document.createElement('div'));
-    log.lastChild.textContent = line.slice(0, ++ci);
-    if (ci >= line.length) { li++; ci = 0; timer = setTimeout(tick, 120); }
-    else timer = setTimeout(tick, line.startsWith('$') ? 16 : 5);
-  };
-  timer = setTimeout(tick, 250);
+  addEventListener('resize', resize);
+  resize();
+  raf = requestAnimationFrame(draw);
+  // animation frames stop in background tabs: a timer guarantees the intro still ends on time
+  guard = setTimeout(finish, COLLAPSE_SECONDS * 1000 + 300);
 }
 
 /** Fixed background: three layers of stars moving at different depths while scrolling. */

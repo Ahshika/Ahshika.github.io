@@ -6,6 +6,10 @@ import { boot, sky, observeReveals, spotlight } from './fx.js';
 
 const $ = (id) => document.getElementById(id);
 
+// The intro starts first, before any waiting, so Skip / a key / a click work from the very first moment.
+// It resolves with `seen` (true = skipped at once: reduced motion or already seen this session).
+const introDone = new Promise((resolve) => boot($('boot'), { onBang: resolve }));
+
 // The glyph atlases are drawn with JetBrains Mono: wait for it briefly, never block the page on it.
 await Promise.race([document.fonts?.load('600 20px "JetBrains Mono"'), new Promise((r) => setTimeout(r, 1200))]).catch(() => {});
 
@@ -20,17 +24,10 @@ const universe = initUniverse({
   back: $('back'), title: $('galaxy-title'), panel: $('panel'),
 });
 
-boot($('boot'), {
-  lines: () => [
-    '$ cosmos build --author "Ahmed Hassan" --target universe',
-    `  igniting the sun · forming 4 galaxies · ${store.projects.length || 14} planets ... ok`,
-    '  0 warnings · 0 errors',
-    '> run',
-  ],
-  onBang: (seen) => {
-    seen ? universe.settle() : universe.bang();
-    document.body.classList.add('booted');
-  },
+// the universe explodes out of the intro's point of light (or simply appears when the intro was skipped at once)
+introDone.then((seen) => {
+  seen ? universe.settle() : universe.bang();
+  document.body.classList.add('booted');
 });
 
 renderConstellations($('constellations'));
