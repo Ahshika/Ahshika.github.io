@@ -91,6 +91,11 @@
       "load": 0,
       "total": 36
     },
+    "TestButton": {
+      "unit": 0,
+      "load": 0,
+      "total": 0
+    },
     "wedding-decor-bot": {
       "unit": 0,
       "load": 0,
