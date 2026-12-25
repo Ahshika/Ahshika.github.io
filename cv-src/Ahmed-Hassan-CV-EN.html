@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed Hassan Mostafa — CV</title>
 <meta name="author" content="Ahmed Hassan Mostafa">
-<meta name="description" content="CV of Ahmed Hassan Mostafa, Full Stack Developer (React) and AI Automation, Alexandria, Egypt">
-<meta name="keywords" content="Full Stack Developer, React, TypeScript, Node.js, Python, Flutter, Electron, AI Automation, Software Engineer">
+<meta name="description" content="CV of Ahmed Hassan Mostafa, AI and Automation Engineer (LLM applications, prompt engineering, Python, Node.js), Alexandria, Egypt">
+<meta name="keywords" content="AI Engineer, Automation Engineer, Prompt Engineering, LLM, Gemini API, Python, Node.js, Chatbots, Speech AI">
 <!--
   ATS layout: one column, real text only (no icons, images, tables or text in graphics),
   standard section headings, plain-text URLs, and no font ligatures so PDF text extracts cleanly.
@@ -25,15 +25,20 @@
   .contact{margin:0; font-size:9pt; color:var(--soft); overflow-wrap:anywhere;}
   h2{font-size:11pt; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--rule); padding-bottom:2px; margin:10px 0 4px;}
   p{margin:0 0 4px;}
+  .strengths{margin:2px 0 4px; padding-inline-start:18px;}
+  li{list-style:none; text-indent:-9px;} li::before{content:'•  ';} /* real text bullets, so programs see them */
   .skills p{margin:0 0 2px;}
   .card{margin:0 0 6px; break-inside:avoid; page-break-inside:avoid;}
-  .card h3{display:flex; justify-content:space-between; gap:12px; font-size:10pt; margin:0;}
+  .card h3{font-size:10pt; margin:0;}
   .card h3 .when{font-weight:normal; white-space:nowrap; color:var(--soft);}
+  .when::before{content:" | ";} /* keeps title and date apart when a program reads the text */
+  .card.small{margin:0 0 3px;}
+  .card.small p{margin:0;}
   .card .stack{font-style:italic; color:var(--soft); margin:0;}
   .card ul{margin:2px 0 1px; padding-inline-start:18px;}
   .card li{margin:0 0 1px;}
   .card .links{font-size:9pt; color:var(--faint); overflow-wrap:anywhere;}
-  .edu h3{display:flex; justify-content:space-between; gap:12px; font-size:10pt; margin:0;}
+  .edu h3{font-size:10pt; margin:0;}
   .edu h3 .when{font-weight:normal; color:var(--soft);}
   @media print{
     body{padding:0;}
@@ -46,165 +51,146 @@
 <div class="page">
   <header>
     <h1>Ahmed Hassan Mostafa</h1>
-    <p class="title">Full Stack Developer (React) &amp; AI Automation</p>
+    <p class="title">AI and Automation Engineer | Prompt Engineering | LLM Applications</p>
     <p class="contact">Alexandria, Egypt | <a href="tel:+201212256869">+20 12 1225 6869</a> | <a href="mailto:ahmedhassanshika655@gmail.com">ahmedhassanshika655@gmail.com</a></p>
     <p class="contact"><a href="https://ahshika.github.io">ahshika.github.io</a> | <a href="https://github.com/Ahshika">github.com/Ahshika</a> | <a href="https://www.linkedin.com/in/ahmed-hassan-3098623ba/">linkedin.com/in/ahmed-hassan-3098623ba</a></p>
   </header>
 
   <h2>Summary</h2>
-  <p>Third-year Computer Engineering student and self-taught Full Stack Developer who ships complete, tested products: React and Node.js web apps, AI automation, and offline-first desktop and mobile software. <span class="pcount">16</span> projects on GitHub, including a WebGL2 CAD engine for fibre-network engineers, an on-device real-time voice translator and three offline-first POS systems with unit, integration and Grafana k6 load tests.</p>
+  <p>AI and Automation Engineer who turns large language models (LLMs) and speech models into working products. Designs the prompts, connects the models to real channels and data, and ships the full application around them with Python and Node.js. Third-year Computer Engineering student, seeking an AI engineering, automation or prompt engineering role or internship.</p>
+  <ul class="strengths">
+    <li><b>Prompt engineering: </b>designed a 13-rule system prompt with JSON-schema output that replies in the customer’s dialect, with rules against inventing prices or dates.</li>
+    <li><b>AI automation: </b>automated sales chats on WhatsApp and Messenger, from first message to a saved lead, staff alert and human handoff.</li>
+    <li><b>Speech AI: </b>built a voice translation pipeline for 103 languages that runs entirely on the user’s own computer.</li>
+    <li><b>Reliable delivery: </b>backed the work with more than 1,000 automated tests and published it on GitHub (<span class="pcount">16</span> projects in total).</li>
+  </ul>
 
   <h2>Technical Skills</h2>
   <div class="skills">
-    <p><b>Languages:</b> TypeScript, JavaScript, Python, Dart, Java, C#, SQL, HTML, CSS</p>
-    <p><b>Frontend:</b> React 18/19, Tailwind CSS, Vite, WebGL2, responsive and RTL (Arabic) UI</p>
-    <p><b>Backend &amp; APIs:</b> Node.js, Express, FastAPI, REST APIs, WebSocket, embedded HTTP/LAN servers, webhooks</p>
-    <p><b>Databases:</b> SQLite, IndexedDB, Firebase Firestore</p>
-    <p><b>AI &amp; Automation:</b> Google Gemini API, Whisper (faster-whisper), NLLB-200, Piper TTS, Silero VAD, CUDA, chatbots, WhatsApp Cloud API, Messenger, Telegram</p>
-    <p><b>Desktop &amp; Mobile:</b> Electron, Flutter (Windows, Android), Riverpod, Tkinter, WPF (.NET 10), Capacitor (Android, iOS), Android SDK, Material 3, AdMob, Google Play Billing</p>
-    <p><b>Testing &amp; Quality:</b> unit and integration testing, Playwright, Vitest, pytest, xUnit, FlaUI UI automation, Flutter tests, Android unit tests, Grafana k6 load testing, GitHub Actions CI/CD</p>
-    <p><b>Security &amp; Tools:</b> AES-256, scrypt, TOTP 2FA, Ed25519 licence signing, GIS and georeferencing (proj4), DWG/DXF, VHDL/Verilog (GHDL, Yosys, Icarus Verilog), Inno Setup, NSIS, PyInstaller, Git, GitHub</p>
+    <p><b>AI and LLMs:</b> large language models (LLMs), Google Gemini API, generative AI, multimodal AI (text, image and voice), conversational AI, chatbots</p>
+    <p><b>Prompt Engineering:</b> system prompt design, structured output (JSON Schema), context and conversation memory, guardrails, information extraction, multilingual prompts</p>
+    <p><b>Speech and Language Models:</b> Whisper speech-to-text, NLLB-200 machine translation, Piper text-to-speech, Silero voice activity detection, natural language processing (NLP), machine learning model inference on GPU (CUDA)</p>
+    <p><b>Automation:</b> workflow automation, webhooks, API integration, WhatsApp Cloud API, Messenger, Telegram Bot API, Google Apps Script, Google Sheets, GitHub Actions</p>
+    <p><b>Programming:</b> Python, JavaScript, TypeScript, SQL, C#, Java, Dart</p>
+    <p><b>Backend and Data:</b> FastAPI, Node.js, Express, REST APIs, WebSockets, Redis, SQLite, Firebase Firestore</p>
+    <p><b>Frontend and Apps:</b> React, Tailwind CSS, Flutter, Electron, HTML, CSS</p>
+    <p><b>Testing and DevOps:</b> pytest, Playwright, Vitest, Grafana k6, test automation, Git, GitHub, CI/CD, Semgrep, Claude Code</p>
   </div>
 
-  <h2>Education</h2>
+  <h2>Experience</h2>
   <div class="edu">
-    <h3><span>Pharos University in Alexandria — B.Sc. Computer Engineering</span><span class="when">In progress</span></h3>
-    <p>Third year, double-major track.</p>
+    <h3><span>Independent AI and Software Developer — Personal and Course Projects</span><span class="when">May 2026 – Present</span></h3>
   </div>
-
-  <h2>Languages</h2>
-  <p>Arabic: Native | English: Strong reading and writing, developing speaking</p>
-
-  <h2>Projects</h2>
   <article class="card">
-    <h3><span>TestButton — One-Click Software Testing for Windows</span><span class="when">Dec 2026</span></h3>
-    <p class="stack">Python, JavaScript, WebView2, Playwright, Grafana k6, PyInstaller, Inno Setup</p>
+    <h3><span>AI Sales Assistant — LLM Chatbot for WhatsApp and Messenger</span><span class="when">Jul 2026</span></h3>
+    <p class="stack">Google Gemini API, Node.js, Express, Redis, WhatsApp Cloud API, Messenger, Google Apps Script</p>
     <ul>
-      <li>Windows app that inspects a program (console, desktop, web, API, Android or source code), picks the testing tools that fit it, runs them on a copy and writes one report; scenarios are written in plain Arabic or English.</li>
-      <li>Attack and load tests are limited to the local computer, and a check that could not run is never reported as passed; its setup installs only the chosen tools; 317 automated tests.</li>
+      <li>Designed a modular system prompt with 13 rules, built from each business’s own settings, that answers in the customer’s language and dialect.</li>
+      <li>Enforced JSON-schema output that extracts 9 lead fields from every chat and returns the reply, buttons and handoff decision in one model call.</li>
+      <li>Added conversation memory over the last 20 messages, plus photo and voice-note understanding with Gemini 2.5 Flash.</li>
+      <li>Automated lead capture to Google Sheets, Telegram alerts and human handoff for several businesses from one bilingual dashboard.</li>
+    </ul>
+    <p class="links"><a href="https://github.com/Ahshika/wedding-decor-bot">github.com/Ahshika/wedding-decor-bot</a></p>
+  </article>
+  <article class="card">
+    <h3><span>AI Live Translator — Real-Time Speech Translation</span><span class="when">Oct 2026</span></h3>
+    <p class="stack">Python, Whisper, NLLB-200, Piper, FastAPI, WebSockets, CUDA, C#, pytest</p>
+    <ul>
+      <li>Created a 4-stage local AI pipeline (voice detection, speech-to-text, translation, text-to-speech) covering 103 languages.</li>
+      <li>Reduced the wait for listeners by translating and speaking sentence by sentence, in both directions of a call at once.</li>
+      <li>Integrated Zoom, Teams and Google Meet through a virtual microphone, with GPU acceleration and CPU fallback (<span data-tests="AI-Live-Translator">85 tests</span>).</li>
+    </ul>
+    <p class="links"><a href="https://github.com/Ahshika/AI-Live-Translator">github.com/Ahshika/AI-Live-Translator</a></p>
+  </article>
+  <article class="card">
+    <h3><span>TestButton — Test Automation Platform for Windows</span><span class="when">Dec 2026</span></h3>
+    <p class="stack">Python, JavaScript, Playwright, Grafana k6, Semgrep</p>
+    <ul>
+      <li>Automated software testing end to end: the program detects 6 kinds of software, runs the tools that fit and writes one report.</li>
+      <li>Introduced a plain-language scenario format in Arabic and English, so tests need no code; verified by 317 automated tests.</li>
     </ul>
     <p class="links"><a href="https://github.com/Ahshika/TestButton">github.com/Ahshika/TestButton</a></p>
   </article>
   <article class="card">
-    <h3><span>SIC / SIC-XE Assembler — Two-Pass Assembler &amp; Execution Tracer</span><span class="when">Dec 2026</span></h3>
-    <p class="stack">Python, Tkinter, pytest, PyInstaller, Inno Setup</p>
+    <h3><span>FiberLens — CAD Platform for Fibre Network Engineers</span><span class="when">Oct 2026</span></h3>
+    <p class="stack">TypeScript, React, WebGL2, Capacitor, Vitest, GitHub Actions (CI/CD)</p>
     <ul>
-      <li>Two-pass assembler for SIC and SIC/XE: SYMTAB, OPTAB and LITTAB, expressions, literals, EQU/ORG/LTORG/BASE, PC- and base-relative addressing and format 4 with M records, producing the H/T/M/E object program.</li>
-      <li>Built-in simulator loads the object program and runs all 59 SIC/XE instructions step by step, tracing registers, memory and device I/O; Tkinter GUI, command-line tool and per-user installer; <span data-tests="sic-xe-assembler">36 tests</span>.</li>
-    </ul>
-    <p class="links"><a href="https://github.com/Ahshika/sic-xe-assembler">github.com/Ahshika/sic-xe-assembler</a></p>
-  </article>
-  <article class="card">
-    <h3><span>Basic Computer Studio — IDE to Design, Program &amp; Simulate a Computer</span><span class="when">Dec 2026</span></h3>
-    <p class="stack">C#, .NET 10, WPF, AvalonEdit, GHDL, Yosys, Icarus Verilog</p>
-    <ul>
-      <li>Windows IDE where you define your own computer in a description language (word size, memory, registers, instruction formats, fetch cycle), then program it with a two-pass assembler built from that definition.</li>
-      <li>Simulator and debugger with breakpoints, step back, memory view and .bctest tests; a Hardware tab draws and simulates the Mano Basic Computer or your own VHDL/Verilog design with waveforms; 196 xUnit tests and FlaUI UI automation.</li>
-    </ul>
-    <p class="links"><a href="https://github.com/Ahshika/Basic-Computer-Studio">github.com/Ahshika/Basic-Computer-Studio</a></p>
-  </article>
-  <article class="card">
-    <h3><span>FiberLens — Smart CAD &amp; FTTH Field Engineering Platform</span><span class="when">Oct 2026</span></h3>
-    <p class="stack">TypeScript, React, WebGL2, Capacitor, proj4</p>
-    <ul>
-      <li>Built an offline-first CAD platform that opens and edits DWG/DXF drawings on Android, iOS and the web, showing the engineer’s live GPS position inside the drawing.</li>
-      <li>Wrote a WebGL2 renderer that draws 85k entities (~550k segments) in under 1 ms of GPU time; added fibre tracing to the OLT, splitters, georeferencing, BOQ and 10 reports; <span data-tests="FiberLens">38 tests</span>.</li>
+      <li>Engineered a WebGL2 renderer that draws 85,000 CAD entities (about 550,000 segments) in under 1 ms of GPU time.</li>
+      <li>Delivered DWG and DXF editing on Android, iOS and the web, with live GPS and 10 report types (<span data-tests="FiberLens">38 tests</span>).</li>
     </ul>
     <p class="links"><a href="https://github.com/Ahshika/FiberLens">github.com/Ahshika/FiberLens</a> | Live: <a href="https://fiberlens.pages.dev">fiberlens.pages.dev</a></p>
-  </article>
-  <article class="card">
-    <h3><span>AI Live Translator — Real-time Two-way Voice Translation</span><span class="when">Oct 2026</span></h3>
-    <p class="stack">Python, Whisper, NLLB-200, Piper TTS, FastAPI, C#, CUDA</p>
-    <ul>
-      <li>Built a fully local AI pipeline (VAD, Whisper, NLLB-200, Piper) that translates both sides of a Zoom, Teams or Google Meet call through a virtual microphone, in 103 languages.</li>
-      <li>Wrote a C# helper on the Windows process-loopback API that captures only the meeting’s audio; CUDA with CPU fallback, one-click installer, <span data-tests="AI-Live-Translator">85 tests</span>.</li>
-    </ul>
-    <p class="links"><a href="https://github.com/Ahshika/AI-Live-Translator">github.com/Ahshika/AI-Live-Translator</a></p>
   </article>
   <article class="card">
     <h3><span>Order Ly — Cafe POS with QR Self-Ordering</span><span class="when">Oct 2026</span></h3>
     <p class="stack">Flutter, Dart, SQLite, Firebase</p>
     <ul>
-      <li>Customers scan the table QR code to order and pay from their own phone (mobile wallets or InstaPay with a transfer screenshot) and track the order live; bar and kitchen display, recipe-based stock.</li>
-      <li>Cashier PC runs a self-restarting local server and keeps working offline, with a Firebase relay; <span data-tests="Order-Ly">144 tests + 3 k6 load tests</span>.</li>
+      <li>Built a cafe ordering system where customers scan a QR code, then order, pay and follow the order from their phone.</li>
+      <li>Developed a self-restarting local server that keeps the cafe running without internet (<span data-tests="Order-Ly">144 tests + 3 k6 load tests</span>).</li>
     </ul>
     <p class="links"><a href="https://github.com/Ahshika/Order-Ly">github.com/Ahshika/Order-Ly</a> | Live: <a href="https://orderly-yvzug.web.app">orderly-yvzug.web.app</a></p>
   </article>
-  <article class="card">
-    <h3><span>FixTrack — Phone Repair Shop &amp; POS System</span><span class="when">Oct 2026</span></h3>
-    <p class="stack">Flutter, Dart, Riverpod, SQLite, Firebase</p>
-    <ul>
-      <li>One Flutter codebase for Windows and Android: repair workflow (intake, approval, warranty delivery), barcode POS, IMEI tracking, used-phone buying and mobile wallets.</li>
-      <li>The shop PC runs an embedded HTTP server and SQLite that phones join over Wi-Fi, fully offline; Firebase QR tracking, Ed25519-signed licences, <span data-tests="FixTrack">104 tests + 5 k6 load tests</span>.</li>
-    </ul>
+
+  <h2>Other Projects</h2>
+  <article class="card small">
+    <h3><span>FixTrack</span><span class="when">Oct 2026</span></h3>
+    <p>Phone repair shop management and POS for Windows and Android. Flutter, SQLite, Firebase (<span data-tests="FixTrack">104 tests + 5 k6 load tests</span>).</p>
     <p class="links"><a href="https://github.com/Ahshika/FixTrack">github.com/Ahshika/FixTrack</a></p>
   </article>
-  <article class="card">
-    <h3><span>Basket — Supermarket &amp; Grocery POS</span><span class="when">Oct 2026</span></h3>
-    <p class="stack">Flutter, Dart, SQLite, Firebase</p>
-    <ul>
-      <li>Offline-first POS and back office for Windows and Android: scale barcodes for items sold by weight, expiry-date batches sold first-expiring-first (FEFO), several cashiers with their own drawers and shifts, and phone/WhatsApp delivery orders.</li>
-      <li>Shop PC acts as a LAN server for every cashier and phone; inventory, purchases, Excel/CSV import, Excel/PDF reports, multi-branch sync via Firestore, roles and audit log; <span data-tests="Basket">70 tests</span>.</li>
-    </ul>
+  <article class="card small">
+    <h3><span>Basket</span><span class="when">Oct 2026</span></h3>
+    <p>Offline-first supermarket POS with multi-branch synchronisation. Flutter, SQLite, Firebase (<span data-tests="Basket">70 tests</span>).</p>
     <p class="links"><a href="https://github.com/Ahshika/Basket">github.com/Ahshika/Basket</a></p>
   </article>
-  <article class="card">
-    <h3><span>NightGold V3 — Password Manager &amp; File Locker</span><span class="when">Oct 2026</span></h3>
-    <p class="stack">Electron, React 19, SQLite, AES-256, TOTP</p>
-    <ul>
-      <li>Offline Windows password manager unlocked by a TOTP code instead of a master password: AES-256 vault, Arabic-capable generator, weak and reused password audit.</li>
-      <li>Quick Lock encrypts any file or folder in place (scrypt + AES-256) and re-locks it when Windows locks, sleeps or shuts down.</li>
-    </ul>
+  <article class="card small">
+    <h3><span>Basic Computer Studio</span><span class="when">Dec 2026</span></h3>
+    <p>IDE, assembler and simulator for user-defined computers. C#, .NET, WPF (196 xUnit tests).</p>
+    <p class="links"><a href="https://github.com/Ahshika/Basic-Computer-Studio">github.com/Ahshika/Basic-Computer-Studio</a></p>
+  </article>
+  <article class="card small">
+    <h3><span>SIC/XE Assembler</span><span class="when">Dec 2026</span></h3>
+    <p>Two-pass assembler and simulator for all 59 SIC/XE instructions. Python, Tkinter; <span data-tests="sic-xe-assembler">36 tests</span>.</p>
+    <p class="links"><a href="https://github.com/Ahshika/sic-xe-assembler">github.com/Ahshika/sic-xe-assembler</a></p>
+  </article>
+  <article class="card small">
+    <h3><span>NightGold V3</span><span class="when">Oct 2026</span></h3>
+    <p>Offline password manager and file locker with AES-256 encryption. Electron, React, SQLite.</p>
     <p class="links"><a href="https://github.com/Ahshika/NightGold-Password-Manager">github.com/Ahshika/NightGold-Password-Manager</a></p>
   </article>
-  <article class="card">
-    <h3><span>One Brain — Daily Brain-Puzzle Game for Android</span><span class="when">Oct 2026</span></h3>
-    <p class="stack">Java, Android SDK, Material 3, AdMob, Google Play Billing</p>
-    <ul>
-      <li>Daily puzzle shared by every player (generated from the date, no server) plus an endless Challenge Path that generates its own stages; 8 procedurally generated puzzle types, 5 difficulties, Arabic RTL and English.</li>
-      <li>AdMob with GDPR consent and Google Play Billing for in-app purchases; released as an APK; <span data-tests="One-Brain">44 tests</span>, including fuzzing of generated puzzles.</li>
-    </ul>
+  <article class="card small">
+    <h3><span>One Brain</span><span class="when">Oct 2026</span></h3>
+    <p>Daily puzzle game for Android with 8 generated puzzle types. Java, Android SDK; <span data-tests="One-Brain">44 tests</span>.</p>
     <p class="links"><a href="https://github.com/Ahshika/One-Brain">github.com/Ahshika/One-Brain</a></p>
   </article>
-  <article class="card">
-    <h3><span>GeoSnap Pro — GPS Camera &amp; Inspection Reports</span><span class="when">Sep 2026</span></h3>
-    <p class="stack">Capacitor, JavaScript, Java, Leaflet, jsPDF</p>
-    <ul>
-      <li>Android site-inspection camera with live watermark stamps in four templates, real EXIF GPS on every photo and drag-the-pin GPS correction; in-app gallery, PDF reports, native Java bridge, signed and obfuscated releases.</li>
-    </ul>
+  <article class="card small">
+    <h3><span>GeoSnap Pro</span><span class="when">Sep 2026</span></h3>
+    <p>Android inspection camera with GPS stamps and PDF reports. Capacitor, JavaScript, Java.</p>
     <p class="links"><a href="https://github.com/Ahshika/GeoSnap-Pro-V2">github.com/Ahshika/GeoSnap-Pro-V2</a></p>
   </article>
-  <article class="card">
-    <h3><span>Opti Nav — Desktop CAD Viewer (FiberLens Prototype)</span><span class="when">Sep 2026</span></h3>
-    <p class="stack">Electron, React, TypeScript, Zustand</p>
-    <ul>
-      <li>Desktop CAD viewer for FTTH engineers with multi-document tabs, layouts, markup, fibre colour codes and a CAD + map dual view; parser fallback for DWG, DXF, STEP, IGES and STL.</li>
-    </ul>
+  <article class="card small">
+    <h3><span>Opti Nav</span><span class="when">Sep 2026</span></h3>
+    <p>Desktop CAD viewer and first FiberLens prototype. Electron, React, TypeScript.</p>
     <p class="links"><a href="https://github.com/Ahshika/Opti-Nav">github.com/Ahshika/Opti-Nav</a></p>
   </article>
-  <article class="card">
-    <h3><span>Wedding &amp; Event Decor AI Sales Bot</span><span class="when">Jul 2026</span></h3>
-    <p class="stack">Node.js, Express, Google Gemini, Meta Messenger &amp; WhatsApp Cloud API, Render</p>
-    <ul>
-      <li>Multi-business AI sales assistant linking Messenger and WhatsApp to Gemini: replies in each customer’s language (incl. Egyptian Arabic), understands photos and voice notes, captures leads; Arabic/English dashboard.</li>
-    </ul>
-    <p class="links"><a href="https://github.com/Ahshika/wedding-decor-bot">github.com/Ahshika/wedding-decor-bot</a></p>
-  </article>
-  <article class="card">
-    <h3><span>NightGold V1 &amp; V2 — Password Generator and Vault</span><span class="when">May – Jul 2026</span></h3>
-    <p class="stack">Electron, React, Vite, Tailwind CSS, SQLite</p>
-    <ul>
-      <li>V1: 8–64 character passwords (optional Arabic letters) stored in an AES-256-CBC encrypted SQLite vault. V2: live strength meter and a searchable vault unlocked by TOTP paired through a QR code.</li>
-    </ul>
+  <article class="card small">
+    <h3><span>NightGold V1 and V2</span><span class="when">May – Jul 2026</span></h3>
+    <p>Password generator and encrypted vault. Electron, React, Tailwind CSS.</p>
     <p class="links"><a href="https://github.com/Ahshika/Password-Generator-V1">github.com/Ahshika/Password-Generator-V1</a> | <a href="https://github.com/Ahshika/Password-Generator-V2">github.com/Ahshika/Password-Generator-V2</a></p>
   </article>
-  <article class="card">
+  <article class="card small">
     <h3><span>HCI Web Projects</span><span class="when">Dec 2026</span></h3>
-    <p class="stack">HTML, css, frontend, hci, javascript</p>
-    <ul><li>Nine HCI course web apps (budget, habits, campus guide, queue, student ID, gym finder...) built with HTML, CSS and vanilla JavaScript.</li></ul>
+    <p>Nine course web applications. HTML, CSS, JavaScript.</p>
     <p class="links"><a href="https://github.com/Ahshika/HCI-Web-Projects">github.com/Ahshika/HCI-Web-Projects</a></p>
   </article>
   <!-- AUTO-PROJECTS: new GitHub repos are inserted above this line -->
+
+  <h2>Education</h2>
+  <div class="edu">
+    <h3><span>Bachelor of Science in Computer Engineering</span><span class="when">In progress</span></h3>
+    <p>Pharos University in Alexandria. Third year, double-major track. Coursework: Data Structures, Object-Oriented Programming, Computer Organization, System Programming, Human-Computer Interaction.</p>
+  </div>
+
+  <h2>Languages</h2>
+  <p>Arabic (native), English (strong reading and writing, developing speaking)</p>
 
 </div>
 </body>
