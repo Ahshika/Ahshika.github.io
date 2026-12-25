@@ -29,6 +29,7 @@ A hand-written Canvas 2D 3D engine (perspective camera, glyph atlas), no framewo
 |---|---|
 | `index.html` | The page structure and content (strict Content-Security-Policy, no inline script or style) |
 | `assets/css/cosmos.css` | All styles |
+| `assets/js/intro-gate.js` | Sends a fresh visit to the intro film (`/developers-room/`) once; the film ends on this page |
 | `assets/js/main.js` | Start-up: intro, data loading, wiring of every part |
 | `assets/js/universe.js` | The sun, galaxies and planets: layout, drawing, camera flights, navigation |
 | `assets/js/space3d.js` | The small 3D engine: camera projection, render loop, glyph atlas |
