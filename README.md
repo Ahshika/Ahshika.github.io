@@ -55,5 +55,5 @@ Fonts come from Google Fonts (Unbounded, Manrope, JetBrains Mono). Everything el
 
 ## Contact
 
-**Ahmed Hassan Mostafa** · Full-stack developer (React) & AI automation · Alexandria, Egypt
+**Ahmed Hassan Mostafa** · AI & Automation Developer · Alexandria, Egypt
 [ahmedhassanshika655@gmail.com](mailto:ahmedhassanshika655@gmail.com) · [LinkedIn](https://www.linkedin.com/in/ahmed-hassan-3098623ba/) · [GitHub](https://github.com/Ahshika) · [Facebook](https://www.facebook.com/share/1A5x9FKDWw/) · [AXYRA group](https://www.facebook.com/groups/1161180130103931) · [Instagram](https://www.instagram.com/axyra.tech/)

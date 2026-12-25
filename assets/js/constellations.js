@@ -4,9 +4,10 @@
 import { esc, rng, hash } from './util.js';
 
 const SKILLS = [
+  { id: 'ai', name: 'AI & prompts', color: '#ffc65c', items: ['System prompts', 'JSON Schema output', 'Gemini', 'faster-whisper', 'NLLB-200', 'Piper TTS', 'Silero VAD', 'CUDA'] },
+  { id: 'automation', name: 'Automation', color: '#ffe08a', items: ['WhatsApp / Telegram / Meta webhooks', 'Google Apps Script', 'GitHub Actions', 'Playwright', 'Grafana k6'] },
   { id: 'frontend', name: 'Frontend', color: '#5ce1ff', items: ['React 18/19', 'TypeScript', 'Tailwind CSS', 'Vite', 'WebGL2'] },
   { id: 'backend', name: 'Backend', color: '#8fb4ff', items: ['Node.js', 'Express', 'FastAPI', 'REST & WebSocket APIs', 'Embedded HTTP server (shelf)'] },
-  { id: 'ai', name: 'AI automation', color: '#ffc65c', items: ['Gemini', 'faster-whisper', 'NLLB-200', 'Piper TTS', 'Silero VAD', 'CUDA', 'WhatsApp / Telegram / Meta webhooks'] },
   { id: 'desktop', name: 'Desktop', color: '#7dffb0', items: ['Electron', 'C# · .NET 10 · WPF', 'Windows APIs (WASAPI loopback)', 'Tkinter', 'Inno Setup & NSIS installers'] },
   { id: 'mobile', name: 'Mobile', color: '#ff7ad9', items: ['Flutter & Riverpod', 'Capacitor (Android / iOS)', 'Native Java bridges', 'Signed release builds'] },
   { id: 'systems', name: 'Systems & hardware', color: '#b9a4ff', items: ['SIC / SIC-XE assembler & simulator', 'VHDL & Verilog', 'GHDL · Yosys · Icarus Verilog', 'Computer architecture design'] },
