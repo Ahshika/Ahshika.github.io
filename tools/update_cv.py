@@ -10,7 +10,7 @@ import urllib.request
 
 USER = 'Ahshika'
 # Portfolio sites and their QR intros are not CV projects; never auto-add them.
-SKIP = {'ahshika.github.io', 'ahshika', 'games', 'developers-room', 'gamers-room'}
+SKIP = {'ahshika.github.io', 'ahshika', 'games', 'developers-room', 'gamers-room', '3d'}
 MARKER = '  <!-- AUTO-PROJECTS'
 REPO_LINK = r'github\.com/' + USER + r'/([A-Za-z0-9._-]+)"'
 # path -> (description fallback, link attributes, month names)
