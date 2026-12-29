@@ -203,7 +203,7 @@
       "tagline": "Point it at a program, write what should happen, press Test: it picks the right testing tools, runs them and writes one report.",
       "points": [
         "Tests console programs, Windows programs, websites, APIs, Android apps, source code and hardware designs from one window. Scenarios are written in plain Arabic or English, with no test code.",
-        "Runs on a copy and checks that the original files did not change; attack and load tests are refused for any address outside the computer. A check that could not run is reported as not tested, never as passed. Its setup installs only the tools the user chooses."
+        "Runs on a copy and checks that the original files did not change; attack and load tests are refused for any address outside the computer. A check that could not run is reported as not tested, never as passed. Its setup installs only the tools the user chooses, one by one, and the user can add a tester of their own."
       ],
       "props": [
         [
@@ -212,11 +212,11 @@
         ],
         [
           "Tests",
-          "317"
+          "455"
         ],
         [
           "Status",
-          "v2.1.0"
+          "v2.2.0"
         ]
       ],
       "stack": [
@@ -235,7 +235,7 @@
         "WINDOWS"
       ],
       "source": "manual",
-      "version": "v2.1.0"
+      "version": "v2.2.0"
     },
     {
       "id": "nightgold",
